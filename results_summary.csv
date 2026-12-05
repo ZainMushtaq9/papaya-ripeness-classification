@@ -1,0 +1,2 @@
+model,test_accuracy,precision,recall,f1,roc_auc,cv_accuracy
+"LightGBM (300 trees, learning rate 0.05, 31 leaves)",0.9597,0.9694,0.9484,0.9588,0.9909,0.9575
