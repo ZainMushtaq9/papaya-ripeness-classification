@@ -6,7 +6,7 @@ Classifying papaya ripeness (ripe vs unripe) from RGB photos with handcrafted co
 
 **LightGBM (300 trees, learning rate 0.05, 31 leaves) test accuracy = 0.9597 (n = 745), test F1 0.9588, ROC-AUC 0.9909, precision 0.9694, recall 0.9484, train accuracy 1.0, validation accuracy 0.9567, 3-fold grouped CV mean 0.9575 ± 0.0026.** The quality gate passes: the train–test gap is 0.0403 (tolerance 0.05), CV agrees with the test score within 0.003, and the split is grouped with zero overlap, so the score is genuinely accurate — no leakage artefact, no small-test fluke. The model misses 30 of 745 test images: 11 unripe called ripe, 19 ripe called unripe, so ripe recall (0.9484) is the weaker side.
 
-| Model | Run | Test | CV mean ± std | F1 | ROC-AUC |
+| Model | Run | Test | CV mean | F1 | ROC-AUC |
 |---|---|---|---|---|---|
 | **LightGBM (300 trees, learning rate 0.05, 31 leaves)** | **Published** | **0.9597** | **0.9575 ± 0.0026** | **0.9588** | **0.9909** |
 | XGBoost (300 trees, max depth 5, learning rate 0.05) | Local verification | 0.9499 | 0.9318 | 0.9463 | 0.9915 |
@@ -18,9 +18,9 @@ Classifying papaya ripeness (ripe vs unripe) from RGB photos with handcrafted co
 | MLP (64, 32, alpha 0.001, early stopping) | Local verification | 0.9235 | 0.9186 | 0.9185 | 0.9718 |
 | Logistic Regression | Local verification | 0.8905 | 0.8817 | 0.8819 | 0.9555 |
 
-CV is 3-fold StratifiedGroupKFold cross-validation on the training set only. Nine models were compared in the model-selection run; the final notebook keeps only LightGBM, the one model above 90% on the published run, and the other eight models' scores above come from the local verification run (same data, same code, test n = 758, LightGBM 0.9617 / CV 0.9411 ± 0.0099 there) — the split differs slightly between the two runs because the published run used scikit-learn 1.6.1 and the local run 1.9.1, which assign StratifiedGroupKFold folds differently. The staged `results_summary.csv` carries the published run's numbers only. The headline uses the standard decision rule of the classifier; no threshold tuning was applied.
+CV is 3-fold StratifiedGroupKFold cross-validation on the training set only. Nine models were compared in the model-selection run; the final notebook keeps only LightGBM, the one model above 90% on the published run, and the other eight models' scores above come from the local verification run (same data, same code, test n = 758, LightGBM 0.9617 / CV 0.9411 ± 0.0099 there) — the split differs slightly between the two runs because the published run used scikit-learn 1.6.1 and the local run 1.9.1, which assign StratifiedGroupKFold folds differently. The local models' CV column shows the mean only (no standard deviation was recorded for them); the published row's CV standard deviation (± 0.0026) is shown in its cell. The staged `results_summary.csv` carries the published run's numbers only. The headline uses the standard decision rule of the classifier; no threshold tuning was applied.
 
-A note on the notebook's printed headline: five print statements in the notebook hard-code the local run's numbers (see REPORT.md section 5), so the notebook's stored HEADLINE cell prints "test accuracy 0.9617 on 758 held-out images" and its error lines print "6 unripe called ripe, 23 ripe called unripe" even though the fresh run computed 0.9597 on 745 with 11 and 19 errors. The correct published numbers are the ones in the quality-gate cell, the summary table, this README and the REPORT — and the hard-coded lines are disclosed in the REPORT rather than hidden.
+A note on the notebook's printed headline: hard-coded lines in five cells of the notebook carry the local run's numbers (see REPORT.md section 5), so the notebook's stored HEADLINE cell prints "test accuracy 0.9617 on 758 held-out images" and its error lines print "6 unripe called ripe, 23 ripe called unripe" even though the fresh run computed 0.9597 on 745 with 11 and 19 errors. The correct published numbers are the ones in the quality-gate cell, the summary table, this README and the REPORT — and the hard-coded lines are disclosed in the REPORT rather than hidden.
 
 ## Final prediction demo
 
@@ -60,7 +60,7 @@ RGB channel histograms per class (first 400 images per class) — ripe images ar
 
 ![RGB channel histograms per class](figures/fig04_rgb_histograms.png)
 
-LAB a* mean distribution by class — ripe mean 131.76, unripe mean 116.78; a* is the strongest single colour signal:
+LAB a\* mean distribution by class — ripe mean 131.76, unripe mean 116.78; a\* is the strongest single colour signal:
 
 ![LAB a-star mean distribution by class](figures/fig05_a_star_distribution.png)
 
