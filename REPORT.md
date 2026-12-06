@@ -62,7 +62,7 @@ All steps are in the notebook, in order, with no markdown cells and no comments 
 23. **Quality gate and summary.** The gate prints the test accuracy, CV mean and std, F1, ROC-AUC, train–test gap and the PASS verdict; the kept model's scores are written to `results_summary.csv`.
 24. **Final demo.** The best model predicts the first three test images, with the predicted and true label and a CORRECT/WRONG verdict printed next to each.
 
-**Known defect, disclosed here (found while staging).** Five print statements in the notebook hard-code the local verification run's numbers instead of computing them from the fresh run, so the notebook's stored outputs print local numbers in those five places while the computed cells print the correct published numbers:
+**Known defect, disclosed here (found while staging).** Hard-coded lines in five cells of the notebook carry the local verification run's numbers instead of computing them from the fresh run, so the notebook's stored outputs print local numbers in those five places while the computed cells print the correct published numbers:
 
 1. Cell 28 (learning curve): the verdict sentence prints "gap 0.0383 is inside tolerance" — hard-coded; the same cell's computed line above it prints the correct published gap, 0.0403.
 2. Cell 29 (regularisation attempt): the sentence prints "regularisation LOWERED test accuracy (0.9617 to 0.9472)" and "the 0.0383 gap" — both hard-coded local values; the computed lines above print the correct published values (baseline test 0.9597, regularised test 0.949, gap 0.0403).
@@ -139,7 +139,7 @@ Near-black images (mean < 15): 0. Near-white images (mean > 245): 0. Brightness 
 Mean RGB channel values per class — ripe images are redder and brighter:
 
 | Channel | Ripe mean | Ripe std | Unripe mean | Unripe std |
-|---|---|---|---|---|
+|---|---|---|---|
 | r_mean | 155.23 | 43.96 | 108.96 | 33.08 |
 | g_mean | 135.86 | 40.25 | 121.83 | 30.96 |
 | b_mean | 96.36 | 43.86 | 77.31 | 38.55 |
@@ -152,7 +152,7 @@ Mean RGB channel values per class — ripe images are redder and brighter:
 Mean HSV / LAB channel values per class:
 
 | Channel | Ripe mean | Ripe std | Unripe mean | Unripe std |
-|---|---|---|---|---|
+|---|---|---|---|
 | h_mean | 35.85 | 21.02 | 45.07 | 15.30 |
 | s_mean | 112.24 | 44.41 | 117.11 | 47.09 |
 | v_mean | 161.41 | 41.31 | 128.88 | 31.21 |
@@ -201,7 +201,7 @@ Group overlap train/val: 0. Group overlap train/test: 0. Group overlap val/test:
 
 Eight other models were tried in the model-selection run and removed from the final notebook; their scores below come from the local verification run (same data, same code, test n = 758, split assigned by scikit-learn 1.9.1 instead of 1.6.1):
 
-| Model | Test Acc | CV mean ± std | F1 | ROC-AUC |
+| Model | Test Acc | CV mean | F1 | ROC-AUC |
 |---|---|---|---|---|
 | XGBoost (300 trees, max depth 5, learning rate 0.05) | 0.9499 | 0.9318 | 0.9463 | 0.9915 |
 | SVM (RBF, C=1.0) | 0.9459 | 0.9142 | 0.9427 | 0.9871 |
@@ -217,7 +217,7 @@ A classifier that always predicted unripe, the largest test class (377 of 745), 
 ### 7.2 Classification report (LightGBM, published test set)
 
 | Class | Precision | Recall | F1-score | Support |
-|---|---|---|---|---|
+|---|---|---|---|
 | Unripe | 0.95 | 0.97 | 0.96 | 377 |
 | Ripe | 0.97 | 0.95 | 0.96 | 368 |
 | **Accuracy** | | | **0.96** | **745** |
@@ -255,7 +255,7 @@ Train on large images only (n = 2,088): test small accuracy 0.9143, test large a
 ### 7.5 Regularisation attempt (published run)
 
 | Model | Train | Val | Test | CV mean | Gap |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | Baseline LightGBM (300 trees, 31 leaves) | 1.0 | 0.9567 | 0.9597 | 0.9575 | 0.0403 |
 | Regularised LightGBM (200 trees, 15 leaves, min child 40, reg lambda 5.0) | 0.9982 | 0.9463 | 0.9490 | 0.9413 | 0.0493 |
 
